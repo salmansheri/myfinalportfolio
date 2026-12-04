@@ -198,8 +198,16 @@ export default function Home() {
                     <span className={lineCell} data-label="Period">
                       <Field value={line.period} what="Dates" tilt={-1} />
                     </span>
-                    <span className={lineCell} data-label="What I shipped">
-                      <Field value={line.shipped} what="What was shipped" tilt={1} />
+                    <span className={lineCell.replace("items-center gap-3", "flex-col gap-1.5")} data-label="What I shipped">
+                      <Field value={line.shipped?.length ? line.shipped : null} what="What was shipped" tilt={1}>
+                        {(items) => (
+                          <ul className="m-0 grid list-[square] gap-1.5 py-0 pr-0 pl-5 marker:text-carbon">
+                            {items.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </Field>
                     </span>
                   </li>
                 ))}

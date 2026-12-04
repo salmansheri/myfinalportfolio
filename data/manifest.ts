@@ -5,7 +5,8 @@ export type CargoLine = {
   company: string | null;
   role: string | null;
   period: string | null;
-  shipped: string | null;
+  // One entry per thing shipped in the role
+  shipped: string[] | null;
 };
 
 export const shipper = {
@@ -21,6 +22,19 @@ export const shipper = {
 };
 
 // One line per role, newest first. The open line below is the form's blank, not a role.
-export const cargo: CargoLine[] = [{ company: "Agile Labs", role: "Software Engineer", period: "Present", shipped: "2025-02-03" }];
+export const cargo: CargoLine[] = [
+  {
+    company: "Agile Labs",
+    role: "Software Engineer",
+    period: "Present",
+    shipped: [
+      "AxValidation module (Pascal to .NET Core migration)",
+      "Axi Command Palette",
+      "AxPeg modules (Pascal to .NET Core migration)",
+      "Teams API",
+      "Payment gateway integration",
+    ],
+  },
+];
 
 export const declaredLines = cargo.filter((line) => line.company && line.role).length;
