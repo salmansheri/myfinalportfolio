@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-04T18:32:23.882Z",
+        "reason": "user confirmed: keep the existing starter design unchanged (PRODUCT.md Brand Commitments)"
+      }
+    ]
+  }
+}
