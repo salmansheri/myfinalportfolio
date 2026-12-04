@@ -1,4 +1,5 @@
-import { GithubLogo, LinkedinLogo, LinkSimple } from "@phosphor-icons/react/dist/ssr";
+import { FileArrowDown, GithubLogo, LinkedinLogo, LinkSimple } from "@phosphor-icons/react/dist/ssr";
+import { resume } from "@/data/certifications";
 import { shipper } from "@/data/manifest";
 import { EmailAction } from "./EmailAction";
 import { display } from "./site";
@@ -31,24 +32,33 @@ export function ConsignSection() {
       <div className="max-w-120">
         <EmailAction email={shipper.email} tone="steel" />
       </div>
-      {shipper.links.length > 0 && (
-        <ul className="mt-8 mb-0 flex list-none flex-wrap gap-x-7 gap-y-3 p-0 font-semibold">
-          {shipper.links.map((l) => (
-            <li key={l.href}>
-              <a
-                className="inline-flex items-center gap-2 text-ink underline decoration-ink/40 underline-offset-4 transition-colors duration-[160ms] hover:decoration-ink"
-                href={l.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <ProfileIcon href={l.href} />
-                {l.label}
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className="mt-8 mb-0 flex list-none flex-wrap gap-x-7 gap-y-3 p-0 font-semibold">
+        <li>
+          <a
+            className="inline-flex items-center gap-2 text-ink underline decoration-ink/40 underline-offset-4 transition-colors duration-[160ms] hover:decoration-ink"
+            href={resume}
+            download
+          >
+            <FileArrowDown weight="bold" aria-hidden="true" className="size-6 flex-none" />
+            Resume
+            <span className="sr-only">(PDF download)</span>
+          </a>
+        </li>
+        {shipper.links.map((l) => (
+          <li key={l.href}>
+            <a
+              className="inline-flex items-center gap-2 text-ink underline decoration-ink/40 underline-offset-4 transition-colors duration-[160ms] hover:decoration-ink"
+              href={l.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <ProfileIcon href={l.href} />
+              {l.label}
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

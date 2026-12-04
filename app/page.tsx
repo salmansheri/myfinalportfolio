@@ -16,6 +16,7 @@ import {
   SiteFooter,
   SiteHeader,
 } from "./components/site";
+import { Certifications } from "./components/Certifications";
 import { ConsignSection } from "./components/ConsignSection";
 import { StowagePlan } from "./components/StowagePlan";
 
@@ -267,6 +268,8 @@ export default function Home() {
                 ))}
               </ol>
             </section>
+
+            <Certifications />
           </article>
         </div>
 
